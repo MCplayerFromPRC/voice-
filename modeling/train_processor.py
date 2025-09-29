@@ -90,7 +90,7 @@ class AsteroidTrainProcessor(ProcessorMixin):
                 temp_labels = np.full(len(iids), -100)
                 temp_labels[3:] = np.array(iids)[3:]
                 labels.append(temp_labels)
-                        
+          
         input_ids = np.concatenate(input_ids)
         temp_labels = np.concatenate(labels)
         attention_mask = np.ones(input_ids.shape, dtype=np.bool_)  

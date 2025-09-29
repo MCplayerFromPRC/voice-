@@ -15,8 +15,8 @@ MAX_CHANNELS = 8
 BASE_PATH = "/inspire/hdd/project/embodied-multimodality/public"
 INFER_PATH = f"{BASE_PATH}/TTSBackbone/inference_path"
 BENCHMARK_DIR = os.path.join(INFER_PATH, "benchmark")
-RESULT_DIR = os.path.join(INFER_PATH, "stagemid11wgreedy")
-MODEL_PATH = f"{BASE_PATH}/btjiang/OmniArch1/HFCKPT/stagemid/checkpoint-110000"
+RESULT_DIR = os.path.join(INFER_PATH, "stage16w_bestof10/1")
+MODEL_PATH = f"/inspire/hdd/project/embodied-multimodality/public/btjiang/OmniArch1/HFCKPT/copyckpt/checkpoint-160000"
 
 
 def get_data():
@@ -84,11 +84,11 @@ def process_data(pairs, i, lang):
             attention_mask=res["attention_mask"].to(device),
             input_features=res["input_features"].to(device) if res["input_features"] is not None else None,
             whisper_attention=res["whisper_attention"].to(device) if res["whisper_attention"] is not None else None,
-            temperature = 0.8,
-            top_p = 0.95,
-            do_sample = False,
+            temperature = 0.6,
+            top_p = 0.8,
+            do_sample = True,
             local_temperature = 0.8,
-            local_top_p = 0.95,
+            local_top_p = 0.8,
             local_do_sample = True,
         )
         
@@ -103,17 +103,17 @@ def main():
     mp.set_start_method('spawn')
     zh_pairs, en_pairs = get_data()
     num_gpus = torch.cuda.device_count() 
-    print("Processing Chinese data...")
-    zh_splits = split_data(zh_pairs, num_gpus)
-    processes = []
-    for i, split in enumerate(zh_splits):
-        p = mp.Process(target=process_data, args=(split, i, "zh"))
-        processes.append(p)
-        p.start()
+    # print("Processing Chinese data...")
+    # zh_splits = split_data(zh_pairs, num_gpus)
+    # processes = []
+    # for i, split in enumerate(zh_splits):
+    #     p = mp.Process(target=process_data, args=(split, i, "zh"))
+    #     processes.append(p)
+    #     p.start()
     
-    for p in processes:
-        p.join()
-    print("Chinese data processing completed.")
+    # for p in processes:
+    #     p.join()
+    # print("Chinese data processing completed.")
     
     print("Processing English data...")
     en_splits = split_data(en_pairs, num_gpus)

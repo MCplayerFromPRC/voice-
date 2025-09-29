@@ -531,7 +531,7 @@ class AsteroidRVQ(PreTrainedModel):
     def forward(self, input_ids: List[torch.Tensor]):
         chunk_code_length = 375
         duration_code_length = 250
-        duration_wav_length = 720000
+        duration_wav_length = 480000
         max_code_length = max(codes.shape[0] for codes in input_ids)
         batch_size = len(input_ids)
         codes_tensor = torch.zeros(batch_size, max_code_length, self.config.rvq, device=self.device, dtype=torch.long)

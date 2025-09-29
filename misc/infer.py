@@ -147,7 +147,7 @@ class AsteroidInference:
 # 使用示例
 def inference_example():
     # 假设已经加载了模型和tokenizer
-    model = AsteroidModel.from_pretrained("/inspire/hdd/project/embodied-multimodality/public/btjiang/OmniArch1/HFCKPT/stagemid/checkpoint-90000", attn_implementation="flash_attention_2").to("cuda")
+    model = AsteroidModel.from_pretrained("/inspire/hdd/project/embodied-multimodality/public/btjiang/OmniArch1/HFCKPT/stagemid", attn_implementation="flash_attention_2").to("cuda")
     processor = AsteroidProcessor.from_pretrained("/inspire/hdd/project/embodied-multimodality/public/btjiang/OmniArch1/HFCKPT/processor")
     inferencer = AsteroidInference(model, processor, 600)
     
@@ -155,7 +155,7 @@ def inference_example():
         {
             "role": "user",
             "content": [
-                {"type": "text", "text": "Convert the following text into spoken audio: We spend our lives chasing what we think we want, only to realize the most valuable things were always around us — love, time, and peace of mind. Every choice we make shapes who we become. So pause, breathe, and choose wisely. Because this moment will never come again."}
+                {"type": "text", "text": "Convert the following text into spoken audio: 嗯...我是一个好学生吗...不好说吧。"}
             ],
         },
     ]
@@ -164,27 +164,20 @@ def inference_example():
         {
             "role": "user",
             "content": [
-                {"type": "text", "text": "Convert the following text into spoken audio: 人要是行，干一行行一行，一行行，行行行。人要是不行，干一行不行一行，一行不行，行行不行。"}
+                {"type": "text", "text": "Mimic the tone and speaking style of the following audio: <|AUDIO|>, and read the following text: 你也要来玩儿么？很好玩的哟!"},
+                # 你也要来玩儿么？很好玩的哟!,
+                {"type": "audio", "audio_url": "/inspire/hdd/project/embodied-multimodality/public/btjiang/OmniArch1/result/expmu.wav"}
             ],
         },
     ]
-    
-    # message2 = [
-    #     {
-    #         "role": "user",
-    #         "content": [
-    #             {"type": "text", "text": "Mimic the tone and speaking style of the following audio: <|AUDIO|>, and read the following text: 郭麒麟你个逆子。"},
-    #             {"type": "audio", "audio_url": "/inspire/hdd/project/embodied-multimodality/public/zxu/megatron_workspace/TTSeval/data/zh/prompt_speech/郭德纲.mp3"}
-    #         ],
-    #     },
-    # ]
     
     message3 = [
         {
             "role": "user",
             "content": [
-                {"type": "text", "text": "Mimic the tone and speaking style of the following audio: <|AUDIO|>, and read the following text: 大家好，欢迎收听你的月亮我的心，好男人就是我，我就是曾小贤。"},
-                {"type": "audio", "audio_url": "/inspire/hdd/project/embodied-multimodality/public/zxu/megatron_workspace/TTSeval/data/zh/prompt_speech/曾小贤.mp3"}
+                {"type": "text", "text": "Mimic the tone and speaking style of the following audio: <|AUDIO|>, and read the following text: 从来生死都看淡，专和老天对着干。我命由我不由天，小爷成魔不成仙。"},
+                # 从来生死都看淡，专和老天对着干。我命由我不由天，小爷成魔不成仙。
+                {"type": "audio", "audio_url": "/inspire/hdd/project/embodied-multimodality/public/btjiang/OmniArch1/result/expshui.wav"}
             ],
         },
     ]
@@ -199,6 +192,16 @@ def inference_example():
         },
     ]
     
+    message5 = [
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "Mimic the tone and speaking style of the following audio: <|AUDIO|>, and read the following text: 在一无所知中，梦里的一天结束了。"},
+                {"type": "audio", "audio_url": "/inspire/hdd/project/embodied-multimodality/public/btjiang/OmniArch1/result/expys.wav"}
+            ],
+        },
+    ]
+    
     # message5 = [
     #     {
     #         "role": "user",
@@ -208,32 +211,12 @@ def inference_example():
     #         ],
     #     },
     # ]
-    
-    message5 = [
-        {
-            "role": "user",
-            "content": [
-                {"type": "text", "text": "Mimic the tone and speaking style of the following audio: <|AUDIO|>, and read the following text: 在一无所知中，梦里的一天结束了。"},
-                {"type": "audio", "audio_url": "/inspire/hdd/project/embodied-multimodality/public/btjiang/OmniArch1/result/yuanshen.wav"}
-            ],
-        },
-    ]
         
-    # message6 = [
-    #     {
-    #         "role": "user",
-    #         "content": [
-    #             {"type": "text", "text": "Can you tell me how many steps should I take to insert an elephant into a fridge?"},
-    #         ],
-    #     },
-    # ]
-    
     message6 = [
         {
             "role": "user",
             "content": [
-                {"type": "text", "text": "Mimic the tone and speaking style of the following audio: <|AUDIO|>, and read the following text: 你孔捷有火，找旅长发去，找师长发去，跟我瞪什么眼。"},
-                {"type": "audio", "audio_url": "/inspire/hdd/project/embodied-multimodality/public/btjiang/OmniArch1/result/liyunlong.wav"}
+                {"type": "text", "text": "Can you tell me how many steps should I take to insert an elephant into a fridge?"},
             ],
         },
     ]
@@ -249,11 +232,11 @@ def inference_example():
         attention_mask=res["attention_mask"].to("cuda"),
         input_features=res["input_features"].to("cuda") if res["input_features"] is not None else None,
         whisper_attention=res["whisper_attention"].to("cuda") if res["whisper_attention"] is not None else None,
-        temperature = 0.8,
-        top_p = 0.95,
+        temperature = 0.7,
+        top_p = 0.8,
         do_sample = True,
         local_temperature = 0.7,
-        local_top_p = 0.8,
+        local_top_p = 0.85,
         local_do_sample = True,
     )
     print(time.time() - start)
@@ -264,7 +247,7 @@ def inference_example():
         print(temp.shape)
         if temp.shape[0] == 0: continue
         a = model.rvq([temp])
-        torchaudio.save(f"/inspire/hdd/project/embodied-multimodality/public/btjiang/OmniArch1/result/mega-test{i}.wav", a[0].detach().cpu(), 24000)
+        torchaudio.save(f"/inspire/hdd/project/embodied-multimodality/public/btjiang/OmniArch1/result/res-stand-{i}.wav", a[0].detach().cpu(), 24000)
     
 if __name__ == "__main__":
     inference_example()

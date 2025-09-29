@@ -313,7 +313,7 @@ class Whispering(PreTrainedModel):
 
             if output_attentions:
                 all_attentions = all_attentions + (layer_outputs[1],)
-
+        # hidden_states = self.norm(hidden_states)
         hidden_states = hidden_states.permute(0, 2, 1)
         hidden_states = self.avg_pooler(hidden_states)
         hidden_states = hidden_states.permute(0, 2, 1)

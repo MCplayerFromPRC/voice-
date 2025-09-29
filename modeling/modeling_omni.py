@@ -10,7 +10,7 @@ from modeling_whisper import Whispering, WhisperConfig
 from transformers.modeling_utils import PreTrainedModel
 from transformers.loss.loss_utils import ForCausalLMLoss
 from modeling_talker import AsteroidSingleTalker, TalkerConfig
-from transformers.configuration_utils import PretrainedConfig    
+from transformers.configuration_utils import PretrainedConfig
 from transformers.models.qwen3 import Qwen3Model, Qwen3Config
 
 
@@ -138,7 +138,7 @@ class AsteroidModel(AsteroidPretrainedModel):
         
         talker_config = config.talker_config
         self.talker = AsteroidSingleTalker._from_config(talker_config)
-        
+                                                                    
         self.talker_head = nn.Linear(talker_config.hidden_size, talker_config.vocab_size, bias=False)
         self.lm_head = nn.Linear(config.language_config.hidden_size, config.language_config.vocab_size, bias=False)
         

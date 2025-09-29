@@ -77,7 +77,7 @@ def main():
         **data_module
     )
 
-    trainer.train()
+    trainer.train(resume_from_checkpoint=True)
     torch.cuda.synchronize()
     trainer.save_model(output_dir)
 

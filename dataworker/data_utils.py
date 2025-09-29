@@ -149,7 +149,6 @@ class DataCollatorForSupervisedDataset:
         bs = len(instances)
         seq_lens = [len(x["input_ids"]) for x in instances]
         tgt_len = min(max(seq_lens), self.max_length)
-
         id_dtype = torch.long
         mask_dtype = torch.bool
         label_dtype = torch.long
@@ -165,19 +164,20 @@ class DataCollatorForSupervisedDataset:
         # 2️⃣ 填充
         for i, item in enumerate(instances):
             l = min(len(item["input_ids"]), tgt_len)
-
             input_ids[i, :l]      = torch.from_numpy(item["input_ids"][:l])
             attention_mask[i, :l] = torch.from_numpy(item["attention_mask"][:l])
             labels[i, :l]         = torch.from_numpy(item["labels"][:l])
             whisper_mask[i, :l]   = torch.from_numpy(item["whisper_mask"][:l])
-            codec_mask[i, :l]     = torch.from_numpy(item["codec_mask"][:l])
+            masku                 = torch.from_numpy(item["codec_mask"][:l])
+            getu                  = masku.sum()
+            codec_mask[i, :l]     = masku
 
             if item.get("whisper_attention") is not None:
                 whisper_attn.append(item["whisper_attention"])
             if item.get("input_features") is not None:
                 input_feats.append(item["input_features"])
-            if item.get("codec_inputs") is not None:
-                codec_in.append(torch.from_numpy(item["codec_inputs"]))
+            if item.get("codec_inputs") is not None and getu > 0:
+                codec_in.append(torch.from_numpy(item["codec_inputs"][:getu]))
 
         # 3️⃣ 拼接可选字段
         whisper_attn = torch.cat(whisper_attn) if whisper_attn else None
@@ -187,7 +187,6 @@ class DataCollatorForSupervisedDataset:
         # 4️⃣ 特殊处理
         labels[:, :, 1:9] = torch.roll(labels[:, :, 1:9], shifts=-1, dims=1)
         labels[:, -1, 1:9] = -100
-        
         return {
             "input_ids": input_ids,
             "attention_mask": attention_mask,
@@ -200,8 +199,8 @@ class DataCollatorForSupervisedDataset:
         }
         
         
-def make_supervised_data_module(dsdirlist: List, cache_path: str, max_length: int, pad_token_id: int) -> Dict:
-    train_dataset = LazySupervisedDatasetV2(dsdirlist, perm_cache_path=cache_path)
+def make_supervised_data_module(dsdirlist: List, cache_path: str, max_length: int, pad_token_id: int, build_perm=True) -> Dict:
+    train_dataset = LazySupervisedDatasetV2(dsdirlist, perm_cache_path=cache_path, build_perm=build_perm)
     data_collator = DataCollatorForSupervisedDataset(pad_token_id, max_length)
     return dict(train_dataset=train_dataset, eval_dataset=None, data_collator=data_collator)
 
